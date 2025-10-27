@@ -7,16 +7,16 @@ class App {
     CAR_NAME_INVALID: "[ERROR] 자동차 이름이 유효하지 않습니다.",
     CAR_NAME_DUPLICATION: "[ERROR] 자동차 이름에 중복된 이름이 있습니다.",
     TRY_COUNT_INVALID:
-      "[ERROR] 시도할 횟수가 유효하지 않습니다.(음수, 문자열, 빈문자열,실수)",
+      "[ERROR] 시도할 횟수가 유효하지 않습니다.(음수, 문자열, 빈문자열, 실수)",
   };
 
   async run() {
     try {
-      const input = await this.getUserInput();
+      const carNames = await this.getUserInput();
       const tryCount = await this.getUserTryCount();
-      const processRace = await this.getProcessRace(tryCount, input);
-      const winner = this.getWinner(processRace, input);
-      this.printResult(winner);
+      const positions = await this.getProcessRace(tryCount, carNames);
+      const winners = this.getWinner(positions, carNames);
+      this.printWinner(winners);
     } catch (error) {
       this.printError(error);
       throw error;
@@ -98,7 +98,7 @@ class App {
     return winner;
   }
 
-  printResult(result) {
+  printWinner(result) {
     MissionUtils.Console.print(`최종 우승자 : ${result.join(", ")}`);
   }
 
