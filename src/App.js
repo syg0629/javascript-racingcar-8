@@ -32,23 +32,25 @@ class App {
       throw new Error(App.ERROR_MESSAGES.CAR_NAME_INVALID);
     }
 
-    if (userInput.includes(App.DEFAULT_DELIMITERS)) {
-      for (const car of userInput.split(App.DEFAULT_DELIMITERS)) {
-        const trimmedCar = car.trim();
-        if (trimmedCar === "") {
-          throw new Error(App.ERROR_MESSAGES.CAR_NAME_INVALID);
-        }
+    const carNames = userInput.split(App.DEFAULT_DELIMITERS);
 
-        if (trimmedCar.length > 6) {
-          throw new Error(App.ERROR_MESSAGES.CAR_NAME_LENGTH);
-        }
+    for (const car of carNames) {
+      const trimmedCar = car.trim();
 
-        if (carNameArr.includes(trimmedCar)) {
-          throw new Error(App.ERROR_MESSAGES.CAR_NAME_DUPLICATION);
-        }
-        carNameArr.push(trimmedCar);
+      if (trimmedCar === "") {
+        throw new Error(App.ERROR_MESSAGES.CAR_NAME_INVALID);
       }
+
+      if (trimmedCar.length > 5) {
+        throw new Error(App.ERROR_MESSAGES.CAR_NAME_LENGTH);
+      }
+
+      if (carNameArr.includes(trimmedCar)) {
+        throw new Error(App.ERROR_MESSAGES.CAR_NAME_DUPLICATION);
+      }
+      carNameArr.push(trimmedCar);
     }
+
     return carNameArr;
   }
 
@@ -61,7 +63,7 @@ class App {
     const num = Number(trimmedInput);
 
     // 숫자인지 양수인지 정수인지 검증
-    if (isNaN(num) || num < 0 || !Number.isInteger(num)) {
+    if (isNaN(num) || num <= 0 || !Number.isInteger(num)) {
       throw new Error(App.ERROR_MESSAGES.TRY_COUNT_INVALID);
     }
     return num;
@@ -75,7 +77,7 @@ class App {
       for (let j = 0; j < input.length; j++) {
         const name = input[j];
         const randomNum = MissionUtils.Random.pickNumberInRange(0, 9);
-        if (randomNum > 3) {
+        if (randomNum >= 4) {
           positions[j] += 1;
         }
         MissionUtils.Console.print(`${name} : ${"-".repeat(positions[j])}`);
