@@ -14,6 +14,7 @@ class App {
     try {
       const input = await this.getUserInput();
       const tryCount = await this.getUserTryCount();
+      const processRace = await this.getProcessRace(tryCount, input);
     } catch (error) {
       this.printError(error);
       throw error;
@@ -62,6 +63,24 @@ class App {
       throw new Error(App.ERROR_MESSAGES.TRY_COUNT_INVALID);
     }
     return num;
+  }
+
+  async getProcessRace(tryCount, input) {
+    MissionUtils.Console.print("\n실행 결과");
+    const positions = Array(input.length).fill(0);
+
+    for (let i = 0; i < tryCount; i++) {
+      for (let j = 0; j < input.length; j++) {
+        const name = input[j];
+        const randomNum = MissionUtils.Random.pickNumberInRange(0, 9);
+        if (randomNum > 3) {
+          positions[j] += 1;
+        }
+        MissionUtils.Console.print(`${name} : ${"-".repeat(positions[j])}`);
+      }
+      MissionUtils.Console.print("");
+    }
+    return positions;
   }
 
   printResult(result) {
