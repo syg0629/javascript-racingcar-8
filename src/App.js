@@ -6,12 +6,14 @@ class App {
     CAR_NAME_LENGTH: "[ERROR] 자동차 이름을 5자 이하로 만들어주세요.",
     CAR_NAME_INVALID: "[ERROR] 자동차 이름이 유효하지 않습니다.",
     CAR_NAME_DUPLICATION: "[ERROR] 자동차 이름에 중복된 이름이 있습니다.",
+    TRY_COUNT_INVALID:
+      "[ERROR] 시도할 횟수가 유효하지 않습니다.(음수, 문자열, 빈문자열,실수)",
   };
 
   async run() {
     try {
       const input = await this.getUserInput();
-      MissionUtils.Console.print(input.join());
+      const tryCount = await this.getUserTryCount();
     } catch (error) {
       this.printError(error);
       throw error;
@@ -45,6 +47,21 @@ class App {
       }
     }
     return carNameArr;
+  }
+
+  async getUserTryCount() {
+    const userInput = await MissionUtils.Console.readLineAsync(
+      "시도할 횟수는 몇 회인가요?\n"
+    );
+
+    const trimmedInput = userInput.trim();
+    const num = Number(trimmedInput);
+
+    // 숫자인지 양수인지 정수인지 검증
+    if (isNaN(num) || num < 0 || !Number.isInteger(num)) {
+      throw new Error(App.ERROR_MESSAGES.TRY_COUNT_INVALID);
+    }
+    return num;
   }
 
   printResult(result) {
