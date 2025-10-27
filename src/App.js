@@ -15,6 +15,8 @@ class App {
       const input = await this.getUserInput();
       const tryCount = await this.getUserTryCount();
       const processRace = await this.getProcessRace(tryCount, input);
+      const winner = this.getWinner(processRace, input);
+      this.printResult(winner);
     } catch (error) {
       this.printError(error);
       throw error;
@@ -83,8 +85,19 @@ class App {
     return positions;
   }
 
+  getWinner(processRace, input) {
+    const max = Math.max(...processRace);
+    const winner = [];
+    for (let i = 0; i < processRace.length; i++) {
+      if (max === processRace[i]) {
+        winner.push(input[i]);
+      }
+    }
+    return winner;
+  }
+
   printResult(result) {
-    MissionUtils.Console.print(`결과 : ${result}`);
+    MissionUtils.Console.print(`최종 우승자 : ${result.join(", ")}`);
   }
 
   printError(error) {
